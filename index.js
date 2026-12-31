@@ -2,15 +2,18 @@
 
 const express=require("express")
 const app=express()
-app.use((req,res,next)=>{
+function logger(req,res,next){
     console.log("Middleware hit")
     next()
-})
+}
+
+
+app.use(express.json())
 
 app.get("/",(req,res)=>{
     res.send("hji")
 })
-app.get("/hi1",(req,res)=>{
+app.get("/hi1",logger,(req,res)=>{
     res.send("hi2")
 })
 app.get("/hi2",(req,res)=>{
