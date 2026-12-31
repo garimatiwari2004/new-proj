@@ -1,5 +1,23 @@
-// 1. create a project folder
-// 2. initialise a repo (from vs code)
-// 3. INstall the dependencies
-// 4. Create .gitignore
-// 5. commit code, publish branch
+// 
+
+const express=require("express")
+const app=express()
+app.use((req,res,next)=>{
+    console.log("Middleware hit")
+    next()
+})
+
+app.get("/",(req,res)=>{
+    res.send("hji")
+})
+app.get("/hi1",(req,res)=>{
+    res.send("hi2")
+})
+app.get("/hi2",(req,res)=>{
+    res.send("hi3")
+})
+app.get("/hi3",(req,res)=>{
+    res.send("hi4")
+})
+
+app.listen(4010)
